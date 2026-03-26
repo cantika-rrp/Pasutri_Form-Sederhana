@@ -6,6 +6,7 @@ class UserData {
     public $phone;
     public $address;
 
+
     public function __construct($fn, $ln, $ph, $addr) {
         $this->firstname = htmlspecialchars($fn);
         $this->lastname = htmlspecialchars($ln);
