@@ -1,39 +1,3 @@
-<?php
-// 1. Membuat Class untuk memproses data (Nilai Tambah)
-class UserData {
-    public $firstname;
-    public $lastname;
-    public $phone;
-    public $address;
-
-    public function __construct($fn, $ln, $ph, $addr) {
-        $this->firstname = htmlspecialchars($fn);
-        $this->lastname = htmlspecialchars($ln);
-        $this->phone = htmlspecialchars($ph);
-        $this->address = htmlspecialchars($addr);
-    }
-
-    public function displaySummary() {
-        return "
-            <div style='margin-top: 20px; font-family: sans-serif;'>
-                <p>Hi, my name is <b>{$this->firstname} {$this->lastname}</b></p>
-                <p>Phone Number : {$this->phone}</p>
-                <p>Address : {$this->address}</p>
-                <a href=''>Reset</a>
-            </div>
-        ";
-    }
-}
-
-$output = "";
-
-// 2. Logika ketika tombol Submit diklik
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $user = new UserData($_POST['firstname'], $_POST['lastname'], $_POST['phone'], $_POST['address']);
-    $output = $user->displaySummary();
-}
-?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,8 +23,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         
         <button type="submit" class="btn-submit">Submit</button>
     </form>
-
-    <?php echo $output; ?>
 </div>
 
 </body>
